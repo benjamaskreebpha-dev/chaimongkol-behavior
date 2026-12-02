@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบคะแนนพฤติกรรมนักเรียน โรงเรียนชัยมงคลพิทยา ปีการศึกษา 2569</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --info: #0284c7;
+      --info-bg: #f0f9ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Login Screen */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 55%, #0f766e 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .login-header {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 24px 24px 20px;
+      text-align: center;
+    }
+
+    .login-header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .login-header p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .login-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .login-tab {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .login-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-body {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+
+    .hint-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Main App */
+    .app-container {
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--primary);
+    }
+
+    .topbar-title h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .topbar-title p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+    .badge-risk { background: var(--danger-bg); color: var(--danger); }
+    .badge-info { background: var(--info-bg); color: var(--info); }
+    .badge-note { background: #e2e8f0; color: #334155; font-size: 0.74rem; margin-left: 4px; }
+
+    .score-num {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .deducted-num {
+      font-weight: 700;
+      color: var(--danger);
+      white-space: nowrap;
+    }
+
+    .att-mini-text {
+      font-size: 0.78rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .bulk-bar {
+      display: none;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bulk-bar.show { display: flex; }
+
+    .history-list {
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .pts-minus { color: var(--danger); font-weight: 700; }
+    .pts-plus { color: var(--success); font-weight: 700; }
+
+    .history-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Homeroom Attendance Styles */
+    .att-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .att-status-select {
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .att-status-select.st-present { color: var(--success); border-color: #bbf7d0; background: #f0fdf4; }
+    .att-status-select.st-late { color: var(--warning); border-color: #fde68a; background: #fffbeb; }
+    .att-status-select.st-leave { color: var(--info); border-color: #bae6fd; background: #f0f9ff; }
+    .att-status-select.st-absent { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 { margin: 0; font-size: 1.05rem; color: var(--primary-dark); }
+
+    .modal-body { padding: 18px 20px; }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .rule-note {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: #334155;
+      margin-top: 8px;
+    }
+
+    /* Student View */
+    .student-profile {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .student-summary-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .student-score-box {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px 16px;
+      border-radius: 12px;
+      min-width: 125px;
+    }
+
+    .student-score-big {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>โรงเรียนชัยมงคลพิทยา</h1>
+        <p>ระบบจัดการคะแนนพฤติกรรมนักเรียน • ปีการศึกษา 2569</p>
+      </div>
+
+      <div class="login-tabs">
+        <button type="button" class="login-tab active" id="tabTeacher" onclick="switchLoginTab('teacher')">สำหรับครู / บุคลากร</button>
+        <button type="button" class="login-tab" id="tabStudent" onclick="switchLoginTab('student')">สำหรับนักเรียน</button>
+      </div>
+
+      <div class="login-body">
+        <div id="loginError" class="error-msg"></div>
+
+        <!-- Teacher Login Form -->
+        <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)">
+          <div class="form-group">
+            <label for="teacherSelect">เลือกชื่อครู / บุคลากร</label>
+            <select id="teacherSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="teacherPassword">รหัสผ่านครู</label>
+            <input type="password" id="teacherPassword" class="form-control" placeholder="กรอกรหัสผ่านครู" required />
+          </div>
+          <button type="submit" class="btn btn-primary">เข้าสู่ระบบสำหรับครู</button>
+          <div class="hint-box">
+            รหัสผ่านเริ่มต้นสำหรับครู: <strong>1234</strong> (สามารถเปลี่ยนรหัสผ่านได้หลังเข้าสู่ระบบ)
+          </div>
+        </form>
+
+        <!-- Student Login Form -->
+        <form id="studentLoginForm" style="display: none;" onsubmit="handleStudentLogin(event)">
+          <div class="form-group">
+            <label for="studentIdInput">รหัสประจำตัวนักเรียน</label>
+            <input type="text" id="studentIdInput" class="form-control" placeholder="เช่น 06215" required />
+          </div>
+          <button type="submit" class="btn btn-primary">ตรวจสอบคะแนนของตนเอง</button>
+          <div class="hint-box">
+            เข้าสู่ระบบด้วย<strong>เลขประจำตัวนักเรียน</strong> เพื่อดูเฉพาะคะแนนและรายการของตนเองเท่านั้น (ไม่แสดงชื่อครูผู้บันทึก)
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER APP -->
+  <div id="teacherApp" class="app-container">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>ระบบคะแนนพฤติกรรมนักเรียน โรงเรียนชัยมงคลพิทยา</h1>
+        <p id="teacherSessionInfo">ภาคเรียนที่ 2 ปีการศึกษา 2569</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">ส่งออก CSV (Excel)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportJSON()">สำรองข้อมูล JSON</button>
+        <label class="btn btn-outline btn-sm" style="margin:0;">
+          นำเข้า JSON
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
+        </label>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openChangePasswordModal()">เปลี่ยนรหัสครู</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetAllData()">รีเซ็ตข้อมูลเริ่มต้น</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="logout()">ออกจากระบบ</button>
+      </div>
+    </div>
+
+    <!-- 4 Summary Cards -->
+    <div class="stats-grid">
+      <div class="stat-card" onclick="resetFilters()">
+        <div class="stat-label">จำนวนนักเรียนทั้งหมด</div>
+        <div class="stat-value" id="statTotalStudents">0</div>
+      </div>
+      <div class="stat-card" onclick="resetFilters()">
+        <div class="stat-label">คะแนนพฤติกรรมเฉลี่ย</div>
+        <div class="stat-value" id="statAvgScore">100.0</div>
+      </div>
+      <div class="stat-card" onclick="filterWatchlist()">
+        <div class="stat-label">กลุ่มเฝ้าระวัง (&lt; 80 คะแนน)</div>
+        <div class="stat-value" style="color: var(--danger);" id="statWatchlist">0</div>
+      </div>
+      <div class="stat-card" onclick="resetFilters()">
+        <div class="stat-label">รายการบันทึกทั้งหมด</div>
+        <div class="stat-value" style="color: var(--primary);" id="statTotalLogs">0</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Left: Student Roster -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">รายชื่อนักเรียนและคะแนน</h2>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAdjustModal(null)">+ บันทึกคะแนน</button>
+        </div>
+
+        <div class="filter-row">
+          <input type="text" id="searchInput" class="form-control" style="flex: 1; min-width: 180px;" placeholder="ค้นหาชื่อ หรือเลขประจำตัว..." oninput="renderStudents()" />
+          <select id="classFilter" class="form-control" style="width: auto; min-width: 140px;" onchange="onMainClassFilterChange()">
+            <option value="ALL">ทุกห้องเรียน</option>
+          </select>
+          <select id="statusFilter" class="form-control" style="width: auto; min-width: 150px;" onchange="renderStudents()">
+            <option value="ALL">ทุกสถานะ</option>
+            <option value="WATCHLIST">เฝ้าระวัง (&lt; 80)</option>
+            <option value="WARNING">ตักเตือน (80 - 84)</option>
+            <option value="NORMAL">ปกติ (85+)</option>
+          </select>
+        </div>
+
+        <div id="bulkBar" class="bulk-bar">
+          <div><strong id="bulkCount">0</strong> คนที่เลือก</div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-danger btn-sm" onclick="openBulkModal('minus')">หักคะแนนกลุ่ม</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="openBulkModal('plus')">เพิ่มคะแนนกลุ่ม</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearSelection()">ยกเลิกเลือก</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:34px;"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this)" /></th>
+                <th>รหัส</th>
+                <th>ชื่อ - นามสกุล</th>
+                <th>ห้อง</th>
+                <th>คะแนน</th>
+                <th>หักแล้ว</th>
+                <th>ขาด/ลา/สาย</th>
+                <th>สถานะ</th>
+                <th style="text-align:right;">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Homeroom Attendance & History -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">เช็คชื่อโฮมรูม (เช้า)</h2>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="date" id="homeroomDate" class="form-control" style="width:auto; padding:5px 8px; font-size:0.84rem;" onchange="renderHomeroomAttendance()" />
+              <button type="button" class="btn btn-success btn-sm" onclick="markAllHomeroomPresent()">มาทุกคน</button>
+            </div>
+          </div>
+
+          <div class="filter-row" style="margin-bottom: 10px;">
+            <select id="homeroomClassSelect" class="form-control" style="flex:1;" onchange="renderHomeroomAttendance()"></select>
+            <button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="saveHomeroomSession()">บันทึกเช็คชื่อ</button>
+          </div>
+
+          <div id="homeroomSummaryBar" class="att-summary-bar"></div>
+
+          <div class="table-wrap" style="max-height: 290px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:52px;">เลขที่</th>
+                  <th>ชื่อ - นามสกุล</th>
+                  <th style="width:120px;">สถานะเช้า</th>
+                </tr>
+              </thead>
+              <tbody id="homeroomTableBody"></tbody>
+            </table>
+          </div>
+          <div id="homeroomSavedHint" class="history-meta" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ประวัติการหัก / เพิ่มคะแนน</h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="undoLastLog()">ยกเลิก (Undo) ล่าสุด</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT APP -->
+  <div id="studentApp" class="app-container">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>ระบบตรวจสอบคะแนนพฤติกรรมนักเรียน</h1>
+        <p>โรงเรียนชัยมงคลพิทยา • ภาคเรียนที่ 2 ปีการศึกษา 2569</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-danger btn-sm" onclick="logout()">ออกจากระบบ</button>
+      </div>
+    </div>
+
+    <div id="studentProfileCard" class="student-profile"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">ประวัติคะแนนของฉัน</h2>
+      </div>
+      <div id="studentHistoryList" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ADJUST SCORE MODAL -->
+  <div id="adjustModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="adjustModalTitle">บันทึกคะแนนพฤติกรรม</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdjustModal()">✕</button>
+      </div>
+      <form onsubmit="submitScoreAdjustment(event)">
+        <div class="modal-body">
+          <div id="singleStudentSelectGroup" class="form-group">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="modalClassSelect">เลือกห้องเรียน (ช่วยกรองรายชื่อ)</label>
+              <select id="modalClassSelect" class="form-control" onchange="onModalClassChange()"></select>
+            </div>
+            <label for="modalStudentSelect">เลือกนักเรียน</label>
+            <select id="modalStudentSelect" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="actionTypeSelect">ประเภทรายการ</label>
+            <select id="actionTypeSelect" class="form-control" onchange="onActionTypeChange()">
+              <option value="minus">หักคะแนน (ตามเกณฑ์โรงเรียน)</option>
+              <option value="plus">เพิ่มคะแนน / จิตอาสา</option>
+            </select>
+          </div>
+
+          <div id="ruleSelectGroup" class="form-group">
+            <label for="ruleSelect">เลือกเกณฑ์การตัดคะแนน (13 หมวด)</label>
+            <select id="ruleSelect" class="form-control" onchange="onRuleChange()"></select>
+            <div id="rulePunishmentBox" class="rule-note" style="display:none;"></div>
+          </div>
+
+          <div id="plusPresetGroup" class="form-group" style="display:none;">
+            <label for="plusPresetSelect">เกณฑ์การเพิ่มคะแนน / จิตอาสา</label>
+            <select id="plusPresetSelect" class="form-control" onchange="onPlusPresetChange()">
+              <option value="5" data-reason="ครูผู้สอนพิจารณาเพิ่มคะแนน / จิตอาสา 1 ชม.">ครูทั่วไป / จิตอาสา 1 ชม. (+5 คะแนน)</option>
+              <option value="10" data-reason="ช่วยเหลือกิจกรรมภายในโรงเรียน / บำเพ็ญประโยชน์">ช่วยเหลือกิจกรรมโรงเรียน (+10 คะแนน)</option>
+              <option value="15" data-reason="หัวหน้าระดับพิจารณาเพิ่มคะแนน">หัวหน้าระดับ (+15 คะแนน)</option>
+              <option value="20" data-reason="ผู้บริหาร / งานกิจการนักเรียนพิจารณาเพิ่มคะแนน">ผู้บริหาร / งานกิจการนักเรียน (+20 คะแนน)</option>
+              <option value="custom" data-reason="">กำหนดเอง</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pointsInput">จำนวนคะแนน</label>
+            <input type="number" id="pointsInput" class="form-control" min="1" max="100" value="5" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reasonInput">สาเหตุ / รายละเอียด</label>
+            <input type="text" id="reasonInput" class="form-control" placeholder="ระบุสาเหตุหรือหมายเหตุ..." required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeAdjustModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" style="width:auto;">บันทึกรายการ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHANGE TEACHER PASSWORD MODAL -->
+  <div id="passwordModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>เปลี่ยนรหัสผ่านสำหรับครู</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closePasswordModal()">✕</button>
+      </div>
+      <form onsubmit="submitPasswordChange(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="newTeacherPassword">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
+            <input type="text" id="newTeacherPassword" class="form-control" minlength="4" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closePasswordModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" style="width:auto;">บันทึกรหัสผ่าน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_STUDENTS = [
+      { no: 1, studentId: "06215", name: "เด็กชายคณิศร คำฟู", classroom: "ม.1/1", note: "" },
+      { no: 2, studentId: "06216", name: "เด็กชายพีระพัฒน์ สุกศรี", classroom: "ม.1/1", note: "" },
+      { no: 3, studentId: "06217", name: "เด็กชายภาณุวิชญ์ บุญจูบุตร", classroom: "ม.1/1", note: "" },
+      { no: 4, studentId: "06218", name: "เด็กชายวงศธร แก้วคำปัน", classroom: "ม.1/1", note: "" },
+      { no: 5, studentId: "06219", name: "เด็กชายวีรวุฒิ กันทะเปี้ย", classroom: "ม.1/1", note: "" },
+      { no: 6, studentId: "06220", name: "เด็กหญิงกฤตพร ชุมภู", classroom: "ม.1/1", note: "" },
+      { no: 7, studentId: "06221", name: "เด็กหญิงกัญญาณัฐ จันตาวงศ์", classroom: "ม.1/1", note: "" },
+      { no: 8, studentId: "06222", name: "เด็กหญิงกัญญาภัค มีบุญ", classroom: "ม.1/1", note: "" },
+      { no: 9, studentId: "06223", name: "เด็กหญิงจิดาภา ศรีมะนาว", classroom: "ม.1/1", note: "" },
+      { no: 10, studentId: "06224", name: "เด็กหญิงชุติมา สืบท้วม", classroom: "ม.1/1", note: "" },
+      { no: 11, studentId: "06225", name: "เด็กหญิงธัญชนก นรพัฒน์", classroom: "ม.1/1", note: "" },
+      { no: 12, studentId: "06226", name: "เด็กหญิงนริศรา มูลมาวัน", classroom: "ม.1/1", note: "" },
+      { no: 13, studentId: "06227", name: "เด็กหญิงปลายป่าน ทองดี", classroom: "ม.1/1", note: "" },
+      { no: 14, studentId: "06228", name: "เด็กหญิงพัชรกันย์ หนองแคน", classroom: "ม.1/1", note: "" },
+      { no: 15, studentId: "06229", name: "เด็กหญิงวรรณวริน ศิริเวช", classroom: "ม.1/1", note: "" },
+      { no: 16, studentId: "06230", name: "เด็กหญิงศุภิสรา ปิงแก้ว", classroom: "ม.1/1", note: "" },
+      { no: 17, studentId: "06231", name: "เด็กหญิงสุชานันท์ แสนเมือง", classroom: "ม.1/1", note: "" },
+      { no: 18, studentId: "06232", name: "เด็กหญิงอธิติญา คำขอด", classroom: "ม.1/1", note: "" },
+      { no: 1, studentId: "06233", name: "เด็กชายกิตติกวิน มังคะดารา", classroom: "ม.1/2", note: "" },
+      { no: 2, studentId: "06234", name: "เด็กชายจักรินทร์ พลธีระ", classroom: "ม.1/2", note: "" },
+      { no: 3, studentId: "06235", name: "เด็กชายชัยมงคล ภูมิดาจันทร์", classroom: "ม.1/2", note: "" },
+      { no: 4, studentId: "06237", name: "เด็กชายธนกฤต สนธิกนกกุล", classroom: "ม.1/2", note: "" },
+      { no: 5, studentId: "06238", name: "เด็กชายพงศกร ชัยเดช", classroom: "ม.1/2", note: "" },
+      { no: 6, studentId: "06239", name: "เด็กชายพีรภัทร์ จันทรี", classroom: "ม.1/2", note: "" },
+      { no: 7, studentId: "06240", name: "เด็กชายศศิวัฒน์ วันทา", classroom: "ม.1/2", note: "" },
+      { no: 8, studentId: "06241", name: "เด็กชายสยัญฏรี ถาวร", classroom: "ม.1/2", note: "" },
+      { no: 9, studentId: "06260", name: "เด็กชายดีเร่น เผ่าสิงห์", classroom: "ม.1/2", note: "" },
+      { no: 10, studentId: "06242", name: "เด็กหญิงกรรภิรมย์ ชุมอภัย", classroom: "ม.1/2", note: "" },
+      { no: 11, studentId: "06243", name: "เด็กหญิงชนัญญา อยู่รวม", classroom: "ม.1/2", note: "" },
+      { no: 12, studentId: "06244", name: "เด็กหญิงหทัยภัทร ฝีปากเพราะ", classroom: "ม.1/2", note: "" },
+      { no: 13, studentId: "06250", name: "เด็กหญิงฐิตาพร ติสี", classroom: "ม.1/2", note: "" },
+      { no: 14, studentId: "06129", name: "เด็กหญิงวัลวิภา เกี๋ยงคำ", classroom: "ม.1/2", note: "รอดำเนินการย้าย" },
+      { no: 1, studentId: "06166", name: "เด็กชายกิตติคุณ กันทาหล้า", classroom: "ม.2/1", note: "" },
+      { no: 2, studentId: "06169", name: "เด็กชายถิรวัฒน์ อบแก้ว", classroom: "ม.2/1", note: "" },
+      { no: 3, studentId: "06170", name: "เด็กชายทวีศักดิ์ ใจดี", classroom: "ม.2/1", note: "" },
+      { no: 4, studentId: "06171", name: "เด็กชายไท หลวงหล้า", classroom: "ม.2/1", note: "" },
+      { no: 5, studentId: "06174", name: "เด็กชายนันท์ติกรณ์ หอมจันทร์", classroom: "ม.2/1", note: "" },
+      { no: 6, studentId: "06176", name: "เด็กชายศุภกิจ กันทะเปี้ย", classroom: "ม.2/1", note: "" },
+      { no: 7, studentId: "06186", name: "เด็กชายชยาศิส จันตาวงศ์", classroom: "ม.2/1", note: "" },
+      { no: 8, studentId: "06177", name: "เด็กหญิงกนต์รพี เตือนสติ", classroom: "ม.2/1", note: "" },
+      { no: 9, studentId: "06178", name: "เด็กหญิงกัญญารัตน์ จันทรี", classroom: "ม.2/1", note: "" },
+      { no: 10, studentId: "06179", name: "เด็กหญิงเขมจิรา สูขเขียว", classroom: "ม.2/1", note: "" },
+      { no: 11, studentId: "06180", name: "เด็กหญิงณัฎฐณิชา วงศ์เมืองแก่น", classroom: "ม.2/1", note: "" },
+      { no: 12, studentId: "06182", name: "เด็กหญิงนัทธมน กรงทอง", classroom: "ม.2/1", note: "" },
+      { no: 13, studentId: "06183", name: "เด็กหญิงศศิวิมล รักสันติธรรม", classroom: "ม.2/1", note: "" },
+      { no: 14, studentId: "06184", name: "เด็กหญิงอัฐภิญญา เครือคำอ้าย", classroom: "ม.2/1", note: "" },
+      { no: 15, studentId: "06196", name: "เด็กหญิงกนกวรรณ ปัญญาเสน", classroom: "ม.2/1", note: "" },
+      { no: 16, studentId: "06197", name: "เด็กหญิงณริญรัตน์ หมู่สะแก", classroom: "ม.2/1", note: "" },
+      { no: 1, studentId: "06116", name: "เด็กชายณัฐพงษ์ นฤสุข", classroom: "ม.2/2", note: "" },
+      { no: 2, studentId: "06139", name: "เด็กชายปรวัฒน์ นุเวที", classroom: "ม.2/2", note: "" },
+      { no: 3, studentId: "06167", name: "เด็กชายกิตตินันท์ คำทา", classroom: "ม.2/2", note: "" },
+      { no: 4, studentId: "06172", name: "เด็กชายธนกร เงินคำ", classroom: "ม.2/2", note: "" },
+      { no: 5, studentId: "06173", name: "เด็กชายธนภัทร ชื่นชอบ", classroom: "ม.2/2", note: "" },
+      { no: 6, studentId: "06175", name: "เด็กชายนิธิกร อำไพพันธ์", classroom: "ม.2/2", note: "" },
+      { no: 7, studentId: "06185", name: "เด็กชายเกียรติศักดิ์ พละดร", classroom: "ม.2/2", note: "" },
+      { no: 8, studentId: "06187", name: "เด็กชายชีวานนท์ คุ้มสา", classroom: "ม.2/2", note: "" },
+      { no: 9, studentId: "06189", name: "เด็กชายธนพล ผึ้งมีสุข", classroom: "ม.2/2", note: "" },
+      { no: 10, studentId: "06190", name: "เด็กชายธนภัทร อุ้มทอง", classroom: "ม.2/2", note: "" },
+      { no: 11, studentId: "06192", name: "เด็กชายธฤษฎา จั่นยาว", classroom: "ม.2/2", note: "" },
+      { no: 12, studentId: "06251", name: "เด็กชายพชรพล จันงิ้ว", classroom: "ม.2/2", note: "" },
+      { no: 13, studentId: "06181", name: "เด็กหญิงดรุณี อรรคโยธิน", classroom: "ม.2/2", note: "" },
+      { no: 14, studentId: "06198", name: "เด็กหญิงอรฉัตร ฉิมเอี่ยม", classroom: "ม.2/2", note: "" },
+      { no: 15, studentId: "06252", name: "เด็กหญิงศรัณย์ญา เฝื่อยา", classroom: "ม.2/2", note: "รอดำเนินการออกจากข้อมูลDMC" },
+      { no: 16, studentId: "06121", name: "เด็กชายวันชนะ บุญมา", classroom: "ม.2/2", note: "รอดำเนินการย้าย" },
+      { no: 1, studentId: "06110", name: "เด็กชายกิตติกร ไชยพรม", classroom: "ม.3/1", note: "" },
+      { no: 2, studentId: "06111", name: "เด็กชายกิตติศักดิ์ ฤทธิ์ศล", classroom: "ม.3/1", note: "" },
+      { no: 3, studentId: "06113", name: "เด็กชายจักรวรรดิ์ อ่ำอำไพ", classroom: "ม.3/1", note: "" },
+      { no: 4, studentId: "06117", name: "เด็กชายณัฐสิทธิ์ ไชยป้อง", classroom: "ม.3/1", note: "" },
+      { no: 5, studentId: "06118", name: "เด็กชายถิรวุฒิ อินภู่", classroom: "ม.3/1", note: "" },
+      { no: 6, studentId: "06119", name: "เด็กชายปวริศ ตั้งจิตนวพร", classroom: "ม.3/1", note: "" },
+      { no: 7, studentId: "06137", name: "เด็กชายถิรวัสส์ อินภู่", classroom: "ม.3/1", note: "" },
+      { no: 8, studentId: "06138", name: "เด็กชายธีรภัทร นรารัตน์", classroom: "ม.3/1", note: "" },
+      { no: 9, studentId: "06144", name: "เด็กชายศักดิ์ณรงค์ เพชรสำแดง", classroom: "ม.3/1", note: "" },
+      { no: 10, studentId: "06126", name: "เด็กหญิงบุณยาพร ทองชมภู", classroom: "ม.3/1", note: "" },
+      { no: 11, studentId: "06128", name: "เด็กหญิงพิชชาภา โพพันธุ์", classroom: "ม.3/1", note: "" },
+      { no: 12, studentId: "06131", name: "เด็กหญิงหฤทัย จั่นจีน", classroom: "ม.3/1", note: "" },
+      { no: 13, studentId: "06150", name: "เด็กหญิงกัญญา จันทะแพน", classroom: "ม.3/1", note: "" },
+      { no: 14, studentId: "06151", name: "เด็กหญิงณัฐณิชา คชเจริญทรัพย์", classroom: "ม.3/1", note: "" },
+      { no: 15, studentId: "06153", name: "เด็กหญิงทิพย์รดา จันทร์สอน", classroom: "ม.3/1", note: "" },
+      { no: 16, studentId: "06154", name: "เด็กหญิงวันวิสาข์ พุ่มม่วง", classroom: "ม.3/1", note: "" },
+      { no: 17, studentId: "06253", name: "เด็กหญิงกาญจนา ปัญญาธิ", classroom: "ม.3/1", note: "" },
+      { no: 1, studentId: "06114", name: "เด็กชายชาญณรงค์ งิมสันเทียะ", classroom: "ม.3/2", note: "" },
+      { no: 2, studentId: "06115", name: "เด็กชายณรงค์ชัย จันทร์ฉาย", classroom: "ม.3/2", note: "" },
+      { no: 3, studentId: "06120", name: "เด็กชายปิติภัทร แก้วอิ่ม", classroom: "ม.3/2", note: "" },
+      { no: 4, studentId: "06122", name: "เด็กชายอภิเดช เขียวสี", classroom: "ม.3/2", note: "" },
+      { no: 5, studentId: "06133", name: "เด็กชายกฤตภัค ชุมภู", classroom: "ม.3/2", note: "" },
+      { no: 6, studentId: "06134", name: "เด็กชายกันตวิชญ์ สุทธิบุญ", classroom: "ม.3/2", note: "" },
+      { no: 7, studentId: "06142", name: "เด็กชายวรายุทธ โพธิ์แสง", classroom: "ม.3/2", note: "" },
+      { no: 8, studentId: "06146", name: "เด็กชายสมยศ กิ่งแก้ว", classroom: "ม.3/2", note: "" },
+      { no: 9, studentId: "06147", name: "เด็กชายสรวิชญ์ แจ่มแจ้ง", classroom: "ม.3/2", note: "" },
+      { no: 10, studentId: "06148", name: "เด็กชายอินทรา เป็งมาวงค์", classroom: "ม.3/2", note: "" },
+      { no: 11, studentId: "06160", name: "เด็กชายอัษฎากร เครือคำอ้าย", classroom: "ม.3/2", note: "" },
+      { no: 12, studentId: "06205", name: "เด็กชายเกื้อกูล เริ่มหาสุข", classroom: "ม.3/2", note: "" },
+      { no: 13, studentId: "06254", name: "เด็กชายธนเตโช บ้านกล้วย", classroom: "ม.3/2", note: "" },
+      { no: 14, studentId: "06258", name: "เด็กชายธนวัฒน์ สมมี", classroom: "ม.3/2", note: "" },
+      { no: 15, studentId: "06123", name: "เด็กหญิงกันทรา คุณวรรณะ", classroom: "ม.3/2", note: "" },
+      { no: 16, studentId: "06124", name: "เด็กหญิงธัญญ์นิรชา โสโรรัมย์", classroom: "ม.3/2", note: "" },
+      { no: 17, studentId: "06132", name: "เด็กหญิงอภิสรา มูลเดช", classroom: "ม.3/2", note: "" },
+      { no: 18, studentId: "06075", name: "เด็กชายชนิตร์นันท์ รอดคง", classroom: "ม.3/2", note: "รอดำเนินการย้าย" },
+      { no: 1, studentId: "06048", name: "นายกรชนก รักสันติธรรม", classroom: "ม.4", note: "" },
+      { no: 2, studentId: "06049", name: "นายกันตพัฒน์ ลุงคะ", classroom: "ม.4", note: "" },
+      { no: 3, studentId: "06050", name: "นายโชติภณ ประทุมทิพย์", classroom: "ม.4", note: "" },
+      { no: 4, studentId: "06052", name: "นายปภากร คุ้มสา", classroom: "ม.4", note: "" },
+      { no: 5, studentId: "06054", name: "นายศิวกร เพ็ชรวาริน", classroom: "ม.4", note: "" },
+      { no: 6, studentId: "06055", name: "นายอธิบดี แสนโกด", classroom: "ม.4", note: "" },
+      { no: 7, studentId: "06076", name: "นายธีรัช พันรัมย์", classroom: "ม.4", note: "" },
+      { no: 8, studentId: "06087", name: "นายสินฐนู พูลเลิศ", classroom: "ม.4", note: "" },
+      { no: 9, studentId: "06090", name: "นายอรรถวัต พึขุนทด", classroom: "ม.4", note: "" },
+      { no: 10, studentId: "06056", name: "นางสาวกนกพร ทองนาค", classroom: "ม.4", note: "" },
+      { no: 11, studentId: "06057", name: "นางสาวกมลขวัญ หนองแคน", classroom: "ม.4", note: "" },
+      { no: 12, studentId: "06058", name: "นางสาวกรนันท์ ชื่นชอบ", classroom: "ม.4", note: "" },
+      { no: 13, studentId: "06061", name: "นางสาวฐิติการณ์ แสนประสิทธิ์", classroom: "ม.4", note: "" },
+      { no: 14, studentId: "06062", name: "นางสาวฐิตินันท์ คำทา", classroom: "ม.4", note: "" },
+      { no: 15, studentId: "06063", name: "นางสาวธันยพร สุริยะวงค์", classroom: "ม.4", note: "" },
+      { no: 16, studentId: "06064", name: "นางสาวปนิดา แว่นฟ้า", classroom: "ม.4", note: "" },
+      { no: 17, studentId: "06073", name: "นางสาวอรชัญญา ครึ้มค้างพลู", classroom: "ม.4", note: "" },
+      { no: 18, studentId: "06092", name: "นางสาวจิราภรณ์ ระงับจิต", classroom: "ม.4", note: "" },
+      { no: 19, studentId: "06093", name: "นางสาวมาลินี แซ่วะ", classroom: "ม.4", note: "" },
+      { no: 20, studentId: "06094", name: "นางสาวสุกัญญา พุฒเกลี้ยง", classroom: "ม.4", note: "" },
+      { no: 21, studentId: "06095", name: "นางสาวสุพรรษา คล้ายเพ็ง", classroom: "ม.4", note: "" },
+      { no: 22, studentId: "06245", name: "นางสาวฉัตรชฎา เกิดป้อม", classroom: "ม.4", note: "" },
+      { no: 23, studentId: "06246", name: "นางสาวทิพย์อักษร ขันแก้ว", classroom: "ม.4", note: "" },
+      { no: 24, studentId: "06085", name: "นายเวธน์วศิน เต่าเล็ก (แผน2)", classroom: "ม.4", note: "" },
+      { no: 25, studentId: "06089", name: "นายอนาวิล คำคง (แผน2)", classroom: "ม.4", note: "" },
+      { no: 26, studentId: "06106", name: "นายวุฒิกร หาญณรงค์ (แผน2)", classroom: "ม.4", note: "" },
+      { no: 27, studentId: "06206", name: "นายสหรัฐ หลวงนุช (แผน2)", classroom: "ม.4", note: "" },
+      { no: 28, studentId: "06248", name: "นายถนัดชัย มิ่งเมือง (แผน2)", classroom: "ม.4", note: "" },
+      { no: 29, studentId: "06249", name: "นายธีรภัทร์ สุปัญญา (แผน2)", classroom: "ม.4", note: "" },
+      { no: 30, studentId: "06255", name: "นายพงศธร มานนท์ (แผน2)", classroom: "ม.4", note: "" },
+      { no: 31, studentId: "06071", name: "นางสาวศุภิสรา ยังวารี (แผน2)", classroom: "ม.4", note: "" },
+      { no: 32, studentId: "06247", name: "นางสาวพิมพวดี โลนุชิต (แผน2)", classroom: "ม.4", note: "" },
+      { no: 33, studentId: "06262", name: "นางสาวพรพิมล พลธีระ (แผน2)", classroom: "ม.4", note: "" },
+      { no: 1, studentId: "05984", name: "นายเกื้อกูล สุขมั่น", classroom: "ม.5", note: "" },
+      { no: 2, studentId: "05988", name: "นายรุจิกร พิมพา", classroom: "ม.5", note: "" },
+      { no: 3, studentId: "05989", name: "นายอิทธิพล ไกรราช", classroom: "ม.5", note: "" },
+      { no: 4, studentId: "06011", name: "นายธัญชนิต คำดี", classroom: "ม.5", note: "" },
+      { no: 5, studentId: "06020", name: "นายอาทิตย์ ป้อมวงค์", classroom: "ม.5", note: "" },
+      { no: 6, studentId: "05990", name: "นางสาวกันยกรณ์ เส็งเหี่ยว", classroom: "ม.5", note: "" },
+      { no: 7, studentId: "05992", name: "นางสาวขวัญข้าว ทัพใสย", classroom: "ม.5", note: "" },
+      { no: 8, studentId: "05994", name: "นางสาวณัฐณิชา ถ่ายถอน", classroom: "ม.5", note: "" },
+      { no: 9, studentId: "05997", name: "นางสาวนภัทรศร ฤทธิ์ศล", classroom: "ม.5", note: "" },
+      { no: 10, studentId: "05998", name: "นางสาวนราทิพย์ รอดภู", classroom: "ม.5", note: "" },
+      { no: 11, studentId: "05999", name: "นางสาวนันทิชา นุชประโคน", classroom: "ม.5", note: "" },
+      { no: 12, studentId: "06021", name: "นางสาวจรรยาภัค แจ่มศรี", classroom: "ม.5", note: "" },
+      { no: 13, studentId: "06027", name: "นางสาววริษฐา อินปรางค์", classroom: "ม.5", note: "" },
+      { no: 14, studentId: "06028", name: "นางสาววิกานดา ฤทธิ์ศล", classroom: "ม.5", note: "" },
+      { no: 15, studentId: "06199", name: "นางสาวอธิชา ทิพย์พรม", classroom: "ม.5", note: "" },
+      { no: 16, studentId: "06209", name: "นางสาวอชิรญา พันธ์ศรี", classroom: "ม.5", note: "" },
+      { no: 17, studentId: "06007", name: "นายกรวิชญ์ มังคะดารา (แผน2)", classroom: "ม.5", note: "" },
+      { no: 18, studentId: "06015", name: "นายภูวนัตถ์ ขุนใจ (แผน2)", classroom: "ม.5", note: "" },
+      { no: 19, studentId: "06044", name: "นายธนกร เข็มกลัด (แผน2)", classroom: "ม.5", note: "" },
+      { no: 20, studentId: "06107", name: "นายปฏิภาณ กองหล้า (แผน2)", classroom: "ม.5", note: "" },
+      { no: 21, studentId: "06200", name: "นายปรัชญา จันทร์ตา (แผน2)", classroom: "ม.5", note: "" },
+      { no: 22, studentId: "06201", name: "นายพิทวัส มะลิทอง (แผน2)", classroom: "ม.5", note: "" },
+      { no: 23, studentId: "05991", name: "นางสาวกานต์มณี มิ่งเมือง (แผน2)", classroom: "ม.5", note: "" },
+      { no: 24, studentId: "06006", name: "นางสาวอริศรา สีทะ (แผน2)", classroom: "ม.5", note: "" },
+      { no: 25, studentId: "06022", name: "นางสาวฐิฏิวรรณ พุ่มม่วง (แผน2)", classroom: "ม.5", note: "" },
+      { no: 26, studentId: "06023", name: "นางสาวน้ำทิพย์ อินเขียน (แผน2)", classroom: "ม.5", note: "" },
+      { no: 27, studentId: "06202", name: "นางสาวดารุณี สร้อยสูงเนิน (แผน2)", classroom: "ม.5", note: "" },
+      { no: 28, studentId: "06203", name: "นางสาวพิมพิดา บุญเกตุ (แผน2)", classroom: "ม.5", note: "" },
+      { no: 29, studentId: "06261", name: "นางสาวชุติกาญจน์ นฤสุข (แผน2)", classroom: "ม.5", note: "" },
+      { no: 1, studentId: "05946", name: "นายพาคิน คำฟู", classroom: "ม.6", note: "" },
+      { no: 2, studentId: "05947", name: "นายภาณุวัฒน์ คงวิทย์", classroom: "ม.6", note: "" },
+      { no: 3, studentId: "05948", name: "นายราเมศวร์ เจริญสุข", classroom: "ม.6", note: "" },
+      { no: 4, studentId: "05970", name: "นายสุทัศน์ เกตุสน", classroom: "ม.6", note: "" },
+      { no: 5, studentId: "05950", name: "นางสาวกมลวรรณ ลือชา", classroom: "ม.6", note: "" },
+      { no: 6, studentId: "05951", name: "นางสาวธมลวรรณ ฝั้นถุง", classroom: "ม.6", note: "" },
+      { no: 7, studentId: "05953", name: "นางสาวธิตินันท์ ปานทุ่ง", classroom: "ม.6", note: "" },
+      { no: 8, studentId: "05956", name: "นางสาวพิชญธิดา ยังวารี", classroom: "ม.6", note: "" },
+      { no: 9, studentId: "05957", name: "นางสาวลำธาร คุณวรรณะ", classroom: "ม.6", note: "" },
+      { no: 10, studentId: "05971", name: "นางสาวชมพูนุช แฝงชมภู", classroom: "ม.6", note: "" },
+      { no: 11, studentId: "05972", name: "นางสาวชลธิชา พุ่มจันทร์", classroom: "ม.6", note: "" },
+      { no: 12, studentId: "06156", name: "นางสาวกมลชนก สายแดง", classroom: "ม.6", note: "" },
+      { no: 13, studentId: "06157", name: "นางสาวกัญญาพัฒน์ พันธานี", classroom: "ม.6", note: "" },
+      { no: 14, studentId: "06159", name: "นางสาวอินทิรา สุวรรณวงค์", classroom: "ม.6", note: "" },
+      { no: 15, studentId: "06208", name: "นางสาวกัลยาณิน เค้าอ้น", classroom: "ม.6", note: "" },
+      { no: 16, studentId: "05961", name: "นายขวัญชัย ประเสริฐถา", classroom: "ม.6", note: "แผน2" },
+      { no: 17, studentId: "05963", name: "นายชิติพัทร์ สุภา", classroom: "ม.6", note: "แผน2" },
+      { no: 18, studentId: "05966", name: "นายธฤต จั่นยาว", classroom: "ม.6", note: "แผน2" },
+      { no: 19, studentId: "05967", name: "นายปรวัฒน์ โมแบน", classroom: "ม.6", note: "แผน2" },
+      { no: 20, studentId: "06155", name: "นายธนโชติ มีทรัพย์", classroom: "ม.6", note: "แผน2" },
+      { no: 21, studentId: "06259", name: "นางสาวนิธยาภรณ์ อินต๊ะพันธ์", classroom: "ม.6", note: "แผน2" },
+      { no: 22, studentId: "05895", name: "นายณัฐกรณ์ พลูเลิศ", classroom: "ม.6", note: "รอดำเนินการย้าย" }
+    ];
+
+    const TEACHERS = [
+      "นายยุธยา คงพรม",
+      "นายมนตรี ขอบุญ",
+      "นางเยาวเรศ จันทร์สุพัฒน์",
+      "นายธีรศักดิ์ ขีดขั้น",
+      "นางพิชญาภา เสงี่ยมรัมย์",
+      "นายสิทธิเดช สนธิพรหม",
+      "นายวศิน คงมั่น",
+      "ว่าที่ร้อยตรีหญิงเบญจมาศ ครีบผา",
+      "นางธณรา สินธนาวรากุล",
+      "นายพศวัฒ สิงฆ์เรือง",
+      "นางษิญาภา รัตนะธนโชค",
+      "นางสาวกัลยรัตน์ ธรรมรัตนพงษ์",
+      "นายสุธิชัย คำมาโย",
+      "นางรัตนา คำมาโย",
+      "นางสุดารัตน์ คำอั้น",
+      "นางสาวสุพิน ชีวะวงศ์",
+      "นางนรินทร์ ลุงคะ"
+    ];
+
+    const RULES = [
+      { id: "1.1", cat: "1. การแต่งกาย", text: "๑.๑ ไม่สวมเครื่องแบบของโรงเรียน เช่น เสื้อ กางเกง กระโปรง เข็มขัด เป็นต้น", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขให้ถูกต้องตามกรณี" },
+      { id: "1.2", cat: "1. การแต่งกาย", text: "๑.๒ ไม่แต่งเครื่องแบบลูกเสือ-เนตรนารี/นศท./กิจกรรมพัฒนาผู้เรียน", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขให้ถูกต้องตามกรณี" },
+      { id: "1.3", cat: "1. การแต่งกาย", text: "๑.๓ ใส่เสื้อกันหนาวโดยไม่ใส่เสื้อนักเรียน", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขให้ถูกต้องตามกรณี" },
+      { id: "1.4", cat: "1. การแต่งกาย", text: "๑.๔ ปรับแต่งเสื้อ กางเกง กระโปรง ให้ผิดปกติไปจากเดิม", pts: 5, action: "ยึด/ว่ากล่าวตักเตือน" },
+      { id: "1.5", cat: "1. การแต่งกาย", text: "๑.๕ เสื้อออกนอกกางเกงหรือกระโปรง", pts: 5, action: "ว่ากล่าวตักเตือน" },
+      { id: "1.6", cat: "1. การแต่งกาย", text: "๑.๖ ใส่ชุดไม่ตรงตามวันที่กำหนด", pts: 5, action: "ว่ากล่าวตักเตือน" },
+      { id: "1.7", cat: "1. การแต่งกาย", text: "๑.๗ ไว้เล็บยาว ต่อเล็บ เคลือบเล็บ ทาสีเล็บ", pts: 5, action: "แก้ไขทันที/ว่ากล่าวตักเตือน" },
+      { id: "1.8", cat: "1. การแต่งกาย", text: "๑.๘ ใส่ต่างหูไม่เหมาะสม หรือเจาะอวัยวะบนใบหน้าตามแฟชั่น", pts: 10, action: "ว่ากล่าวตักเตือน/แจ้งผู้ปกครองร่วมแก้ไขตามกรณี" },
+      { id: "1.9", cat: "1. การแต่งกาย", text: "๑.๙ สักตามอวัยวะต่าง ๆ ที่มองเห็น", pts: 10, action: "ว่ากล่าวตักเตือน/แจ้งผู้ปกครองร่วมแก้ไขตามกรณี" },
+      { id: "1.10", cat: "1. การแต่งกาย", text: "๑.๑๐ เครื่องแบบไม่ปักชื่อ เลขประจำตัว หรือใส่ชุดไม่ใช่ของตนเอง", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "2.1", cat: "2. ทรงผม", text: "๒.๑ ตัดแต่งทรงผมเป็นลวดลาย/สัญลักษณ์ หรือย้อมสีผมผิดระเบียบ", pts: 10, action: "ว่ากล่าวตักเตือน และแก้ไขให้ถูกต้องตามระเบียบในเวลาที่กำหนด" },
+      { id: "2.2", cat: "2. ทรงผม", text: "๒.๒ ไว้หนวดเครา จอน", pts: 10, action: "ว่ากล่าวตักเตือน แก้ไขทันที" },
+      { id: "2.3", cat: "2. ทรงผม", text: "๒.๓ สวมหมวก", pts: 10, action: "ยึด/ว่ากล่าวตักเตือน" },
+      { id: "2.4", cat: "2. ทรงผม", text: "๒.๔ สวมแว่นตาที่มิใช่แว่นสายตา", pts: 10, action: "ยึด/ว่ากล่าวตักเตือน" },
+      { id: "3.1", cat: "3. มาสาย", text: "๓.๑ เข้าเรียน เข้าแถว เข้าประชุมล่าช้ากว่าที่โรงเรียนกำหนด", pts: 5, action: "ว่ากล่าวตักเตือน/และแจ้งผู้ปกครอง" },
+      { id: "3.2", cat: "3. มาสาย", text: "๓.๒ หนีแถว หนีเรียน หนีประชุม หนีโรงเรียน ไม่เข้าร่วมกิจกรรม", pts: 10, action: "ว่ากล่าวตักเตือน/และแจ้งผู้ปกครอง" },
+      { id: "3.3", cat: "3. มาสาย", text: "๓.๓ มาโรงเรียนสายระหว่างเวลา ๐๘.๐๐–๐๘.๓๐ น.", pts: 5, action: "ว่ากล่าวตักเตือน/และแจ้งผู้ปกครอง" },
+      { id: "3.4", cat: "3. มาสาย", text: "๓.๔ มาโรงเรียนสายเกิน ๐๘.๓๐ น. เป็นต้นไป", pts: 10, action: "ว่ากล่าวตักเตือน/และแจ้งผู้ปกครอง" },
+      { id: "4.1", cat: "4. ก้าวร้าว", text: "๔.๑ แสดงกริยา วาจา ไม่สุภาพ ก้าวร้าว กระด้างกระเดื่อง", pts: 30, action: "ตักเตือน/เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "4.2", cat: "4. ก้าวร้าว", text: "๔.๒ กล่าวเท็จกับครู", pts: 10, action: "ว่ากล่าวตักเตือน/แจ้งผู้ปกครองร่วมแก้ไขรายกรณี" },
+      { id: "4.3", cat: "4. ก้าวร้าว", text: "๔.๓ ก้าวร้าวต่อผู้อื่นหรือบุพการีผู้อื่น ด้วยวาจา ท่าทาง หรือลายลักษณ์อักษร", pts: 30, action: "ตักเตือน/เชิญผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "5.1", cat: "5. การเข้าห้องเรียน / หนีเรียน", text: "๕.๑ ออกนอกบริเวณโรงเรียนโดยไม่ได้รับอนุญาต", pts: 10, action: "ว่ากล่าวตักเตือน" },
+      { id: "5.2", cat: "5. การเข้าห้องเรียน / หนีเรียน", text: "๕.๒ เข้าห้องเรียนโดยไม่ได้รับอนุญาต", pts: 5, action: "ว่ากล่าวตักเตือน" },
+      { id: "5.3", cat: "5. การเข้าห้องเรียน / หนีเรียน", text: "๕.๓ ออกห้องเรียนโดยไม่ได้รับอนุญาต", pts: 10, action: "ว่ากล่าวตักเตือน" },
+      { id: "5.4", cat: "5. การเข้าห้องเรียน / หนีเรียน", text: "๕.๔ ขัดคำสั่งครูในเรื่องการเรียนการสอน", pts: 10, action: "ว่ากล่าวตักเตือน" },
+      { id: "5.5", cat: "5. การเข้าห้องเรียน / หนีเรียน", text: "๕.๕ รับประทานอาหารในขณะเรียน", pts: 5, action: "ว่ากล่าวตักเตือน" },
+      { id: "5.6", cat: "5. การเข้าห้องเรียน / หนีเรียน", text: "๕.๖ รบกวนผู้อื่นขณะเรียน ไม่สนใจเรียน หรือทำกิจกรรมอื่น", pts: 5, action: "ว่ากล่าวตักเตือน" },
+      { id: "5.7", cat: "5. การเข้าห้องเรียน / หนีเรียน", text: "๕.๗ ไม่มีกระเป๋านักเรียนหรืออุปกรณ์การเรียน", pts: 5, action: "ว่ากล่าวตักเตือน/แจ้งผู้ปกครองร่วมแก้ไขตามกรณี" },
+      { id: "6.1", cat: "6. ทะเลาะวิวาท", text: "๖.๑ กลั่นแกล้ง ล้อเลียนผู้อื่นทั้งทางกายและวาจา/สื่อออนไลน์", pts: 30, action: "ว่ากล่าวตักเตือน" },
+      { id: "6.2", cat: "6. ทะเลาะวิวาท", text: "๖.๒ กล่าวคำเหน็บแนม หยาบคาย ส่อเสียด ด่าทอ ต่อหน้า/สื่อออนไลน์", pts: 30, action: "ว่ากล่าวตักเตือน" },
+      { id: "6.3", cat: "6. ทะเลาะวิวาท", text: "๖.๓ หมิ่นประมาท ใส่ร้ายผู้อื่น ต่อหน้า/สื่อออนไลน์", pts: 30, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "6.4", cat: "6. ทะเลาะวิวาท", text: "๖.๔ ก่อเหตุทะเลาะวิวาท ยุยง หรือทะเลาะวิวาทเป็นกลุ่ม", pts: 50, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "6.5", cat: "6. ทะเลาะวิวาท", text: "๖.๕ พกอาวุธหรือเจตนาใช้วัสดุอื่นเป็นอาวุธ", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "6.6", cat: "6. ทะเลาะวิวาท", text: "๖.๖ ทำร้ายผู้อื่นได้รับบาดเจ็บหรือมีบาดแผล", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "6.7", cat: "6. ทะเลาะวิวาท", text: "๖.๗ รวมตัว เตรียมการเพื่อก่อเหตุ", pts: 30, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "7.1", cat: "7. อบายมุขต่างๆ", text: "๗.๑ เข้าไปในแหล่งอบายมุขหรือสถานที่ที่ไม่เหมาะสม", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "7.2", cat: "7. อบายมุขต่างๆ", text: "๗.๒ มีหรือดื่มสุรา เสพสิ่งเสพติด ทั้งในและนอกโรงเรียน", pts: 60, action: "ยึด/เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "7.3", cat: "7. อบายมุขต่างๆ", text: "๗.๓ จำหน่ายสิ่งเสพติด", pts: 60, action: "ยึด/เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "7.4", cat: "7. อบายมุขต่างๆ", text: "๗.๔ เล่นหรือมีอุปกรณ์การพนันทุกชนิด", pts: 60, action: "ยึด/เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "7.5", cat: "7. อบายมุขต่างๆ", text: "๗.๕ มีหรือใช้บุหรี่/บุหรี่ไฟฟ้า ทั้งในและนอกโรงเรียน", pts: 60, action: "ยึด/เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "8.1", cat: "8. ชู้สาว", text: "๘.๑ แสดงพฤติกรรมเชิงชู้สาวที่ไม่เหมาะสมในและนอกสถานศึกษา", pts: 20, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "8.2", cat: "8. ชู้สาว", text: "๘.๒ กระทำอนาจาร แสดงพฤติกรรมทางเพศ", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/อบรม/รับโทษขั้นสูง" },
+      { id: "8.3", cat: "8. ชู้สาว", text: "๘.๓ ชายหญิงอยู่ในที่ลับตาสองต่อสอง", pts: 60, action: "เชิญผู้ปกครอง/รับโทษขั้นสูง" },
+      { id: "8.4", cat: "8. ชู้สาว", text: "๘.๔ ชู้สาวจนทำให้เกิดความเสื่อมเสีย", pts: 60, action: "เชิญผู้ปกครอง/รับโทษขั้นสูง" },
+      { id: "9.1", cat: "9. ความผิดเกี่ยวกับทรัพย์สิน", text: "๙.๑ นำเครื่องใช้ไฟฟ้ามาใช้ในโรงเรียนโดยไม่ได้รับอนุญาต", pts: 20, action: "ยึด/ว่ากล่าวตักเตือน/บำเพ็ญประโยชน์" },
+      { id: "9.2", cat: "9. ความผิดเกี่ยวกับทรัพย์สิน", text: "๙.๒ ลักทรัพย์ ฉ้อโกง กรรโชกทรัพย์ ทั้งนอกและในโรงเรียน", pts: 60, action: "เชิญผู้ปกครอง/ชดใช้/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "9.3", cat: "9. ความผิดเกี่ยวกับทรัพย์สิน", text: "๙.๓ ทำลายทรัพย์สินของโรงเรียนหรือผู้อื่น", pts: 60, action: "เชิญผู้ปกครอง/ชดใช้/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "9.5", cat: "9. ความผิดเกี่ยวกับทรัพย์สิน", text: "๙.๕ เปิดไฟ เปิดพัดลม เปิดน้ำทิ้งไว้โดยไม่มีเหตุผลอันควร", pts: 5, action: "ว่ากล่าวตักเตือน/บำเพ็ญประโยชน์" },
+      { id: "9.6", cat: "9. ความผิดเกี่ยวกับทรัพย์สิน", text: "๙.๖ ใช้โทรศัพท์ในโรงเรียนไม่ถูกกาลเทศะ", pts: 10, action: "ว่ากล่าวตักเตือน/ยึด มารับตอนโรงเรียนเลิก" },
+      { id: "10.1", cat: "10. การรักษาความสะอาด", text: "๑๐.๑ สั่งน้ำมูก บ้วนน้ำลายไม่เป็นที่", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "10.2", cat: "10. การรักษาความสะอาด", text: "๑๐.๒ ทิ้งขยะไม่เป็นที่", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "10.3", cat: "10. การรักษาความสะอาด", text: "๑๐.๓ ไม่ทำเวรรักษาความสะอาดห้องเรียน/เขตพื้นที่รับผิดชอบ", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "10.4", cat: "10. การรักษาความสะอาด", text: "๑๐.๔ นำอาหารหรือภาชนะออกจากบริเวณโรงอาหาร", pts: 10, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "10.5", cat: "10. การรักษาความสะอาด", text: "๑๐.๕ เดินรับประทานอาหาร หรือรับประทานอาหารในเวลาเรียน", pts: 10, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "10.6", cat: "10. การรักษาความสะอาด", text: "๑๐.๖ ทำความสกปรกให้ที่นั่งพักผ่อน", pts: 5, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "10.7", cat: "10. การรักษาความสะอาด", text: "๑๐.๗ สั่งอาหารนอกโรงเรียนเข้ามารับประทานนอกเวลาที่กำหนด", pts: 20, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "10.8", cat: "10. การรักษาความสะอาด", text: "๑๐.๘ ออกไปทานอาหารนอกโรงเรียน", pts: 20, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "11.1", cat: "11. ความปลอดภัย", text: "๑๑.๑ ขับขี่รถจักรยานยนต์ในโรงเรียนโดยไม่ได้รับอนุญาต", pts: 20, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "11.2", cat: "11. ความปลอดภัย", text: "๑๑.๒ นำพาบุคคลภายนอกที่ไม่ใช่ผู้ปกครองเข้ามาในโรงเรียนโดยไม่ได้รับอนุญาต", pts: 30, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "11.3", cat: "11. ความปลอดภัย", text: "๑๑.๓ ไม่จูงรถเข้าโรงเรียนตามจุดที่กำหนด", pts: 10, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "11.4", cat: "11. ความปลอดภัย", text: "๑๑.๔ นำรถเข้า-ออกในโรงรถเวลา ๐๘.๑๐–๑๖.๐๐ น. โดยไม่ได้รับอนุญาต", pts: 20, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "11.5", cat: "11. ความปลอดภัย", text: "๑๑.๕ จอดรถในเขตห้ามจอดทั้งในและนอกบริเวณโรงเรียน", pts: 10, action: "ว่ากล่าวตักเตือน/แก้ไขตามกรณี" },
+      { id: "12.1", cat: "12. เอกสารและความผิดอื่นๆ", text: "๑๒.๑ ปลอมลายมือชื่อผู้ปกครองหรือครู", pts: 20, action: "แจ้งผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "12.2", cat: "12. เอกสารและความผิดอื่นๆ", text: "๑๒.๒ แก้ไขเอกสารของโรงเรียน ของผู้ปกครอง หรือบุคคลอื่น", pts: 30, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "12.3", cat: "12. เอกสารและความผิดอื่นๆ", text: "๑๒.๓ นำบุคคลอื่นมาแอบอ้างเป็นผู้ปกครอง", pts: 20, action: "ว่ากล่าวตักเตือน/แจ้งผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "12.4", cat: "12. เอกสารและความผิดอื่นๆ", text: "๑๒.๔ นำเอกสารไปใช้โดยพลการ หรือไม่นำหนังสือเชิญไปให้ผู้ปกครอง", pts: 20, action: "ว่ากล่าวตักเตือน/แจ้งผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "12.5", cat: "12. เอกสารและความผิดอื่นๆ", text: "๑๒.๕ ประพฤตินอกโรงเรียนในชุดนักเรียนหรือประกาศตนเป็นนักเรียน ทำความผิดร้ายแรง", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "13.1", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๑ โพสต์ข้อความที่ไม่สุภาพลงในสื่อสังคมออนไลน์", pts: 30, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "13.2", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๒ อัปโหลดรูปภาพ/คลิปวิดีโอที่ไม่เหมาะสมลงสื่อสังคมออนไลน์", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "13.3", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๓ ทะเลาะวิวาทในสื่อสังคมออนไลน์กับนักเรียนหรือบุคคลภายนอก", pts: 30, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "13.4", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๔ โพสต์ใส่ร้าย ดูหมิ่น ส่อเสียด เหน็บแนม บุคคลอื่นบนสื่อออนไลน์", pts: 30, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์" },
+      { id: "13.5", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๕ โพสต์ข้อความหรือรูปภาพดูหมิ่นโรงเรียน ครู และบุคลากร", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "13.6", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๖ โพสต์ข้อความยุยงให้ผู้อื่นปฏิบัติผิดกฎหมาย/ระเบียบโรงเรียน", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "13.7", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๗ โพสต์ข้อความ/รูปภาพที่ทำให้เกิดความเสียหายต่อโรงเรียน", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "13.8", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๘ เข้าฐานข้อมูลหลักในระบบอินเตอร์เน็ตของโรงเรียนโดยเจตนา", pts: 60, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" },
+      { id: "13.9", cat: "13. ความผิดเกี่ยวกับอินเตอร์เน็ต", text: "๑๓.๙ โพสต์ข้อความหรือรูปภาพที่หมิ่นสถาบันหลักของชาติ", pts: 100, action: "เชิญผู้ปกครอง/บำเพ็ญประโยชน์/รับโทษขั้นสูง" }
+    ];
+
+    const ATTENDANCE_STATUSES = ["มาเรียน", "สาย", "ลา", "ขาด"];
+    const STORAGE_KEY = "chaimongkol_behavior_2569_v3";
+    const PASS_KEY = "chaimongkol_teacher_pass_2569";
+
+    function getTodayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function createDefaultState() {
+      return {
+        students: INITIAL_STUDENTS.map(s => ({ ...s, score: 100 })),
+        logs: [],
+        homeroomAttendance: {}
+      };
+    }
+
+    function sanitizeState(rawObj) {
+      if (!rawObj || !Array.isArray(rawObj.students) || !Array.isArray(rawObj.logs)) {
+        return createDefaultState();
+      }
+      const fallbackMap = new Map(INITIAL_STUDENTS.map(s => [s.studentId, s]));
+      const students = rawObj.students
+        .filter(s => s && typeof s.studentId === "string" && s.studentId.trim() !== "")
+        .map(s => {
+          const base = fallbackMap.get(s.studentId) || {};
+          const numScore = Number(s.score);
+          return {
+            no: Number.isFinite(Number(s.no)) ? Number(s.no) : (base.no ?? 0),
+            studentId: String(s.studentId).trim(),
+            name: typeof s.name === "string" && s.name.trim() ? s.name.trim() : (base.name || "ไม่ระบุชื่อ"),
+            classroom: typeof s.classroom === "string" && s.classroom.trim() ? s.classroom.trim() : (base.classroom || "-"),
+            note: typeof s.note === "string" ? s.note : (base.note || ""),
+            score: Number.isFinite(numScore) ? Math.max(0, Math.min(200, numScore)) : 100
+          };
+        });
+
+      const logs = rawObj.logs
+        .filter(l => l && typeof l.studentId === "string")
+        .map(l => ({
+          id: typeof l.id === "string" ? l.id : ("LOG_" + Math.random().toString(36).slice(2, 9)),
+          batchId: typeof l.batchId === "string" ? l.batchId : ("BATCH_" + Math.random().toString(36).slice(2, 9)),
+          studentId: String(l.studentId),
+          studentName: typeof l.studentName === "string" ? l.studentName : "",
+          classroom: typeof l.classroom === "string" ? l.classroom : "",
+          delta: Number.isFinite(Number(l.delta)) ? Number(l.delta) : 0,
+          reason: typeof l.reason === "string" ? l.reason : "",
+          teacherName: typeof l.teacherName === "string" ? l.teacherName : "ไม่ระบุ",
+          timestamp: typeof l.timestamp === "string" ? l.timestamp : ""
+        }));
+
+      const homeroomAttendance = (rawObj.homeroomAttendance && typeof rawObj.homeroomAttendance === "object")
+        ? rawObj.homeroomAttendance
+        : {};
+
+      return { students, logs, homeroomAttendance };
+    }
+
+    let state = loadState();
+    let currentUser = null;
+    let selectedIds = new Set();
+    let isBulkMode = false;
+    let draftHomeroomMap = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("chaimongkol_behavior_2569_v2")
+          || localStorage.getItem("chaimongkol_behavior_2569_v1");
+        if (raw) {
+          return sanitizeState(JSON.parse(raw));
+        }
+      } catch (e) {
+        console.warn("Load state fallback:", e);
+      }
+      return createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert("ไม่สามารถบันทึกข้อมูลลงในเบราว์เซอร์ได้ อาจเกิดจากพื้นที่เก็บข้อมูลเต็ม");
+      }
+    }
+
+    function getTeacherPassword() {
+      try {
+        return localStorage.getItem(PASS_KEY) || "1234";
+      } catch (e) {
+        return "1234";
+      }
+    }
+
+    function initLoginUI() {
+      const sel = document.getElementById("teacherSelect");
+      sel.innerHTML = TEACHERS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      document.getElementById("homeroomDate").value = getTodayISO();
+      populateRuleOptions();
+      populateClassFilter();
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY && e.newValue) {
+          try {
+            state = sanitizeState(JSON.parse(e.newValue));
+            if (currentUser?.role === "teacher") {
+              renderTeacherApp();
+            } else if (currentUser?.role === "student" && currentUser.studentId) {
+              renderStudentApp(currentUser.studentId);
+            }
+          } catch (_) {}
+        }
+      });
+    }
+
+    function switchLoginTab(tab) {
+      document.getElementById("loginError").style.display = "none";
+      if (tab === "teacher") {
+        document.getElementById("tabTeacher").classList.add("active");
+        document.getElementById("tabStudent").classList.remove("active");
+        document.getElementById("teacherLoginForm").style.display = "block";
+        document.getElementById("studentLoginForm").style.display = "none";
+      } else {
+        document.getElementById("tabStudent").classList.add("active");
+        document.getElementById("tabTeacher").classList.remove("active");
+        document.getElementById("studentLoginForm").style.display = "block";
+        document.getElementById("teacherLoginForm").style.display = "none";
+      }
+    }
+
+    function showLoginError(msg) {
+      const el = document.getElementById("loginError");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const teacherName = document.getElementById("teacherSelect").value;
+      const pw = document.getElementById("teacherPassword").value;
+      if (pw !== getTeacherPassword()) {
+        showLoginError("รหัสผ่านครูไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+        return;
+      }
+      currentUser = { role: "teacher", name: teacherName };
+      document.getElementById("teacherPassword").value = "";
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("studentApp").style.display = "none";
+      document.getElementById("teacherApp").style.display = "block";
+      document.getElementById("teacherSessionInfo").textContent =
+        `ผู้บันทึก: ${teacherName} • ภาคเรียนที่ 2 ปีการศึกษา 2569`;
+      renderTeacherApp();
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const inputId = document.getElementById("studentIdInput").value.trim();
+      const found = state.students.find(s => s.studentId === inputId);
+      if (!found) {
+        showLoginError("ไม่พบรหัสประจำตัวนักเรียนนี้ในระบบ ภาคเรียนที่ 2/2569");
+        return;
+      }
+      currentUser = { role: "student", studentId: found.studentId, name: found.name };
+      document.getElementById("studentIdInput").value = "";
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("teacherApp").style.display = "none";
+      document.getElementById("studentApp").style.display = "block";
+      renderStudentApp(found.studentId);
+    }
+
+    function logout() {
+      currentUser = null;
+      selectedIds.clear();
+      document.getElementById("teacherApp").style.display = "none";
+      document.getElementById("studentApp").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("loginError").style.display = "none";
+    }
+
+    function renderTeacherApp() {
+      updateStats();
+      renderStudents();
+      renderHomeroomAttendance();
+      renderHistory();
+    }
+
+    function getStudentDeductedPoints(studentId) {
+      return state.logs
+        .filter(l => l.studentId === studentId && Number(l.delta) < 0)
+        .reduce((sum, l) => sum + Math.abs(Number(l.delta)), 0);
+    }
+
+    function getStudentAttendanceSummary(studentId) {
+      let absent = 0;
+      let leave = 0;
+      let late = 0;
+      Object.values(state.homeroomAttendance || {}).forEach(session => {
+        const st = session?.records?.[studentId];
+        if (st === "ขาด") absent += 1;
+        else if (st === "ลา") leave += 1;
+        else if (st === "สาย") late += 1;
+      });
+      return { absent, leave, late };
+    }
+
+    function updateStats() {
+      const total = state.students.length;
+      const sum = state.students.reduce((acc, s) => acc + Number(s.score ?? 100), 0);
+      const avg = total ? (sum / total).toFixed(1) : "100.0";
+      const watchlist = state.students.filter(s => Number(s.score) < 80).length;
+      document.getElementById("statTotalStudents").textContent = total;
+      document.getElementById("statAvgScore").textContent = avg;
+      document.getElementById("statWatchlist").textContent = watchlist;
+      document.getElementById("statTotalLogs").textContent = state.logs.length;
+    }
+
+    function getAllClassrooms() {
+      const baseClasses = ["ม.1/1", "ม.1/2", "ม.2/1", "ม.2/2", "ม.3/1", "ม.3/2", "ม.4", "ม.5", "ม.6"];
+      const extraClasses = state.students.map(s => s.classroom).filter(c => c && !baseClasses.includes(c));
+      return [...baseClasses, ...Array.from(new Set(extraClasses))];
+    }
+
+    function populateClassFilter() {
+      const allClasses = getAllClassrooms();
+      const sel = document.getElementById("classFilter");
+      sel.innerHTML = `<option value="ALL">ทุกห้องเรียน</option>` +
+        allClasses.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+      const hrSel = document.getElementById("homeroomClassSelect");
+      const currentHr = hrSel.value;
+      hrSel.innerHTML = allClasses.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (currentHr && allClasses.includes(currentHr)) {
+        hrSel.value = currentHr;
+      }
+    }
+
+    function onMainClassFilterChange() {
+      const cls = document.getElementById("classFilter").value;
+      if (cls !== "ALL") {
+        document.getElementById("homeroomClassSelect").value = cls;
+        renderHomeroomAttendance();
+      }
+      renderStudents();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("classFilter").value = "ALL";
+      document.getElementById("statusFilter").value = "ALL";
+      renderStudents();
+    }
+
+    function filterWatchlist() {
+      document.getElementById("statusFilter").value = "WATCHLIST";
+      renderStudents();
+    }
+
+    function getStatusBadge(score) {
+      if (score < 80) return `<span class="badge badge-risk">เฝ้าระวัง (&lt;80)</span>`;
+      if (score < 85) return `<span class="badge badge-warn">ตักเตือน (80-84)</span>`;
+      return `<span class="badge badge-ok">ปกติ</span>`;
+    }
+
+    function getFilteredStudents() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cls = document.getElementById("classFilter").value;
+      const st = document.getElementById("statusFilter").value;
+
+      return state.students.filter(s => {
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.studentId.toLowerCase().includes(q);
+        const matchCls = cls === "ALL" || s.classroom === cls;
+        let matchSt = true;
+        if (st === "WATCHLIST") matchSt = s.score < 80;
+        else if (st === "WARNING") matchSt = s.score >= 80 && s.score < 85;
+        else if (st === "NORMAL") matchSt = s.score >= 85;
+        return matchQ && matchCls && matchSt;
+      });
+    }
+
+    function renderStudents() {
+      const filtered = getFilteredStudents();
+      const tbody = document.getElementById("studentsTableBody");
+      const selectAllEl = document.getElementById("selectAllCheckbox");
+
+      if (!filtered.length) {
+        selectAllEl.checked = false;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:24px;">ไม่พบรายชื่อนักเรียนที่ตรงกับเงื่อนไข</td></tr>`;
+        updateBulkBar();
+        return;
+      }
+
+      selectAllEl.checked = filtered.every(s => selectedIds.has(s.studentId));
+
+      tbody.innerHTML = filtered.map(s => {
+        const checked = selectedIds.has(s.studentId) ? "checked" : "";
+        const noteBadge = s.note ? `<span class="badge badge-note">${escapeHtml(s.note)}</span>` : "";
+        const deducted = getStudentDeductedPoints(s.studentId);
+        const deductedText = deducted > 0 ? `-${deducted}` : `0`;
+        const att = getStudentAttendanceSummary(s.studentId);
+        const attText = `ข${att.absent} / ล${att.leave} / ส${att.late}`;
+        return `
+          <tr>
+            <td><input type="checkbox" ${checked} onchange="toggleSelectStudent('${escapeAttr(s.studentId)}', this.checked)" /></td>
+            <td>${escapeHtml(s.studentId)}</td>
+            <td>${escapeHtml(s.name)}${noteBadge}</td>
+            <td>${escapeHtml(s.classroom)}</td>
+            <td><span class="score-num">${s.score}</span></td>
+            <td><span class="deducted-num">${deductedText}</span></td>
+            <td><span class="att-mini-text" title="ขาด ${att.absent} ครั้ง, ลา ${att.leave} ครั้ง, สาย ${att.late} ครั้ง">${attText}</span></td>
+            <td>${getStatusBadge(s.score)}</td>
+            <td style="text-align:right;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAdjustModal('${escapeAttr(s.studentId)}')">หัก/เพิ่ม</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      updateBulkBar();
+    }
+
+    /* Homeroom Attendance Logic */
+    function getHomeroomSessionKey(dateStr, cls) {
+      return `${dateStr}__${cls}`;
+    }
+
+    function getAttendanceClassName(status) {
+      if (status === "สาย") return "st-late";
+      if (status === "ลา") return "st-leave";
+      if (status === "ขาด") return "st-absent";
+      return "st-present";
+    }
+
+    function renderHomeroomAttendance() {
+      const dateVal = document.getElementById("homeroomDate").value || getTodayISO();
+      const clsVal = document.getElementById("homeroomClassSelect").value || "ม.1/1";
+      const sessionKey = getHomeroomSessionKey(dateVal, clsVal);
+      const savedSession = state.homeroomAttendance[sessionKey];
+      const classStudents = state.students.filter(s => s.classroom === clsVal);
+
+      draftHomeroomMap = {};
+      classStudents.forEach(s => {
+        const savedStatus = savedSession?.records?.[s.studentId];
+        draftHomeroomMap[s.studentId] = ATTENDANCE_STATUSES.includes(savedStatus) ? savedStatus : "มาเรียน";
+      });
+
+      const tbody = document.getElementById("homeroomTableBody");
+      if (!classStudents.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:18px;">ไม่พบนักเรียนในห้องนี้</td></tr>`;
+        document.getElementById("homeroomSummaryBar").innerHTML = "";
+        document.getElementById("homeroomSavedHint").textContent = "";
+        return;
+      }
+
+      tbody.innerHTML = classStudents.map(s => {
+        const st = draftHomeroomMap[s.studentId];
+        const optionsHtml = ATTENDANCE_STATUSES.map(opt =>
+          `<option value="${opt}" ${st === opt ? "selected" : ""}>${opt}</option>`
+        ).join("");
+        return `
+          <tr>
+            <td>${s.no || "-"}</td>
+            <td>${escapeHtml(s.name)}</td>
+            <td>
+              <select class="att-status-select ${getAttendanceClassName(st)}" onchange="onHomeroomStatusChange('${escapeAttr(s.studentId)}', this)">
+                ${optionsHtml}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      updateHomeroomSummary();
+      const hintEl = document.getElementById("homeroomSavedHint");
+      if (savedSession) {
+        hintEl.textContent = `บันทึกล่าสุดโดย: ${savedSession.teacherName} (${savedSession.savedAt})`;
+      } else {
+        hintEl.textContent = `ยังไม่ได้กดบันทึกเช็คชื่อของวันที่ ${dateVal} ห้อง ${clsVal} (ค่าเริ่มต้นคือ "มาเรียน")`;
+      }
+    }
+
+    function onHomeroomStatusChange(studentId, selectEl) {
+      const val = ATTENDANCE_STATUSES.includes(selectEl.value) ? selectEl.value : "มาเรียน";
+      draftHomeroomMap[studentId] = val;
+      selectEl.className = `att-status-select ${getAttendanceClassName(val)}`;
+      updateHomeroomSummary();
+    }
+
+    function markAllHomeroomPresent() {
+      const clsVal = document.getElementById("homeroomClassSelect").value || "ม.1/1";
+      state.students
+        .filter(s => s.classroom === clsVal)
+        .forEach(s => { draftHomeroomMap[s.studentId] = "มาเรียน"; });
+      const tbody = document.getElementById("homeroomTableBody");
+      tbody.querySelectorAll("select.att-status-select").forEach(sel => {
+        sel.value = "มาเรียน";
+        sel.className = `att-status-select ${getAttendanceClassName("มาเรียน")}`;
+      });
+      updateHomeroomSummary();
+    }
+
+    function updateHomeroomSummary() {
+      const vals = Object.values(draftHomeroomMap);
+      const countPresent = vals.filter(v => v === "มาเรียน").length;
+      const countLate = vals.filter(v => v === "สาย").length;
+      const countLeave = vals.filter(v => v === "ลา").length;
+      const countAbsent = vals.filter(v => v === "ขาด").length;
+
+      document.getElementById("homeroomSummaryBar").innerHTML = `
+        <span class="badge badge-ok">มาเรียน ${countPresent}</span>
+        <span class="badge badge-warn">สาย ${countLate}</span>
+        <span class="badge badge-info">ลา ${countLeave}</span>
+        <span class="badge badge-risk">ขาด ${countAbsent}</span>
+      `;
+    }
+
+    function saveHomeroomSession() {
+      const dateVal = document.getElementById("homeroomDate").value || getTodayISO();
+      const clsVal = document.getElementById("homeroomClassSelect").value || "ม.1/1";
+      const classStudents = state.students.filter(s => s.classroom === clsVal);
+      if (!classStudents.length) return;
+
+      const records = {};
+      classStudents.forEach(s => {
+        records[s.studentId] = draftHomeroomMap[s.studentId] || "มาเรียน";
+      });
+
+      const savedAt = new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
+      const sessionKey = getHomeroomSessionKey(dateVal, clsVal);
+      state.homeroomAttendance[sessionKey] = {
+        date: dateVal,
+        classroom: clsVal,
+        teacherName: currentUser ? currentUser.name : "ไม่ระบุ",
+        savedAt,
+        records
+      };
+
+      saveState();
+      renderStudents();
+      renderHomeroomAttendance();
+      alert(`บันทึกเช็คชื่อโฮมรูมห้อง ${clsVal} วันที่ ${dateVal} เรียบร้อยแล้ว`);
+    }
+
+    function toggleSelectStudent(studentId, isChecked) {
+      if (isChecked) selectedIds.add(studentId);
+      else selectedIds.delete(studentId);
+      renderStudents();
+    }
+
+    function toggleSelectAll(checkbox) {
+      const visible = getFilteredStudents();
+      visible.forEach(s => {
+        if (checkbox.checked) selectedIds.add(s.studentId);
+        else selectedIds.delete(s.studentId);
+      });
+      renderStudents();
+    }
+
+    function clearSelection() {
+      selectedIds.clear();
+      document.getElementById("selectAllCheckbox").checked = false;
+      renderStudents();
+    }
+
+    function updateBulkBar() {
+      const bar = document.getElementById("bulkBar");
+      document.getElementById("bulkCount").textContent = selectedIds.size;
+      if (selectedIds.size > 0) bar.classList.add("show");
+      else bar.classList.remove("show");
+    }
+
+    function populateRuleOptions() {
+      const sel = document.getElementById("ruleSelect");
+      sel.innerHTML = RULES.map(r =>
+        `<option value="${escapeAttr(r.id)}" data-pts="${r.pts}" data-action="${escapeAttr(r.action)}" data-reason="${escapeAttr(r.text)}">[${r.pts} คะแนน] ${escapeHtml(r.text)}</option>`
+      ).join("");
+    }
+
+    function populateModalStudentOptions(selectedClassroom = "ALL", preselectedStudentId = null) {
+      const stuSel = document.getElementById("modalStudentSelect");
+      const list = selectedClassroom === "ALL"
+        ? state.students
+        : state.students.filter(s => s.classroom === selectedClassroom);
+
+      if (!list.length) {
+        stuSel.innerHTML = `<option value="">-- ไม่พบนักเรียนในห้องที่เลือก --</option>`;
+        return;
+      }
+
+      stuSel.innerHTML = list.map(s =>
+        `<option value="${escapeAttr(s.studentId)}" ${s.studentId === preselectedStudentId ? "selected" : ""}>${escapeHtml(s.studentId)} - ${escapeHtml(s.name)} (${escapeHtml(s.classroom)}) [คงเหลือ ${s.score}]</option>`
+      ).join("");
+    }
+
+    function onModalClassChange() {
+      const cls = document.getElementById("modalClassSelect").value;
+      populateModalStudentOptions(cls, null);
+    }
+
+    function openAdjustModal(studentId) {
+      if (!state.students.length) {
+        alert("ไม่พบรายชื่อนักเรียนในระบบ");
+        return;
+      }
+      isBulkMode = false;
+      document.getElementById("adjustModalTitle").textContent = "บันทึกคะแนนพฤติกรรมรายบุคคล";
+      document.getElementById("singleStudentSelectGroup").style.display = "block";
+
+      const targetStu = studentId ? state.students.find(s => s.studentId === studentId) : null;
+      const activeTableClass = document.getElementById("classFilter").value;
+      const initialClass = targetStu ? targetStu.classroom : (activeTableClass || "ALL");
+
+      const clsSel = document.getElementById("modalClassSelect");
+      const allClasses = getAllClassrooms();
+      clsSel.innerHTML = `<option value="ALL">ทุกห้องเรียน</option>` +
+        allClasses.map(c => `<option value="${escapeHtml(c)}" ${c === initialClass ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+
+      populateModalStudentOptions(clsSel.value, targetStu ? targetStu.studentId : null);
+
+      document.getElementById("actionTypeSelect").value = "minus";
+      onActionTypeChange();
+      document.getElementById("adjustModal").classList.add("show");
+    }
+
+    function openBulkModal(defaultType) {
+      if (selectedIds.size === 0) return;
+      isBulkMode = true;
+      document.getElementById("adjustModalTitle").textContent = `บันทึกคะแนนแบบกลุ่ม (${selectedIds.size} คน)`;
+      document.getElementById("singleStudentSelectGroup").style.display = "none";
+      document.getElementById("actionTypeSelect").value = defaultType || "minus";
+      onActionTypeChange();
+      document.getElementById("adjustModal").classList.add("show");
+    }
+
+    function closeAdjustModal() {
+      document.getElementById("adjustModal").classList.remove("show");
+    }
+
+    function onActionTypeChange() {
+      const type = document.getElementById("actionTypeSelect").value;
+      if (type === "minus") {
+        document.getElementById("ruleSelectGroup").style.display = "block";
+        document.getElementById("plusPresetGroup").style.display = "none";
+        onRuleChange();
+      } else {
+        document.getElementById("ruleSelectGroup").style.display = "none";
+        document.getElementById("plusPresetGroup").style.display = "block";
+        document.getElementById("rulePunishmentBox").style.display = "none";
+        onPlusPresetChange();
+      }
+    }
+
+    function onRuleChange() {
+      const sel = document.getElementById("ruleSelect");
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      const pts = Number(opt.dataset.pts || 5);
+      const reason = opt.dataset.reason || "";
+      const action = opt.dataset.action || "";
+      document.getElementById("pointsInput").value = pts;
+      document.getElementById("reasonInput").value = reason;
+      const box = document.getElementById("rulePunishmentBox");
+      box.textContent = `วิธีปฏิบัติ / บทลงโทษตามคู่มือ: ${action}`;
+      box.style.display = "block";
+    }
+
+    function onPlusPresetChange() {
+      const sel = document.getElementById("plusPresetSelect");
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      if (opt.value !== "custom") {
+        document.getElementById("pointsInput").value = Number(opt.value);
+        document.getElementById("reasonInput").value = opt.dataset.reason || "";
+      } else {
+        document.getElementById("reasonInput").value = "";
+      }
+    }
+
+    function submitScoreAdjustment(e) {
+      e.preventDefault();
+      const type = document.getElementById("actionTypeSelect").value;
+      const rawPts = Math.abs(Number(document.getElementById("pointsInput").value));
+      const reason = document.getElementById("reasonInput").value.trim();
+      if (!rawPts || !Number.isFinite(rawPts) || !reason) {
+        alert("กรุณากรอกจำนวนคะแนนและสาเหตุให้ครบถ้วน");
+        return;
+      }
+
+      if (!isBulkMode && !document.getElementById("modalStudentSelect").value) {
+        alert("กรุณาเลือกนักเรียนก่อนบันทึกรายการ");
+        return;
+      }
+
+      const delta = type === "minus" ? -rawPts : rawPts;
+      const targets = isBulkMode
+        ? Array.from(selectedIds)
+        : [document.getElementById("modalStudentSelect").value];
+
+      const nowStr = new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
+      const batchId = "BATCH_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+
+      let appliedCount = 0;
+      targets.forEach(stuId => {
+        const stu = state.students.find(s => s.studentId === stuId);
+        if (!stu) return;
+        stu.score = Math.max(0, Math.min(200, Number(stu.score ?? 100) + delta));
+        appliedCount += 1;
+        state.logs.unshift({
+          id: "LOG_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          batchId,
+          studentId: stu.studentId,
+          studentName: stu.name,
+          classroom: stu.classroom,
+          delta,
+          reason,
+          teacherName: currentUser ? currentUser.name : "ไม่ระบุ",
+          timestamp: nowStr
+        });
+      });
+
+      if (!appliedCount) return;
+
+      saveState();
+      closeAdjustModal();
+      if (isBulkMode) clearSelection();
+      renderTeacherApp();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("historyList");
+      if (!state.logs.length) {
+        container.innerHTML = `<div style="text-align:center; color:var(--muted); padding:24px;">ยังไม่มีประวัติการบันทึกคะแนน</div>`;
+        return;
+      }
+
+      container.innerHTML = state.logs.slice(0, 80).map(item => {
+        const ptsClass = item.delta < 0 ? "pts-minus" : "pts-plus";
+        const ptsText = item.delta < 0 ? `${item.delta} คะแนน` : `+${item.delta} คะแนน`;
+        return `
+          <div class="history-item">
+            <div class="history-top">
+              <span>${escapeHtml(item.studentName)} (${escapeHtml(item.classroom)})</span>
+              <span class="${ptsClass}">${ptsText}</span>
+            </div>
+            <div style="font-size:0.88rem; margin-top:4px;">${escapeHtml(item.reason)}</div>
+            <div class="history-meta">ผู้บันทึก: ${escapeHtml(item.teacherName)} • ${escapeHtml(item.timestamp)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function undoLastLog() {
+      if (!state.logs.length) {
+        alert("ไม่มีรายการให้ยกเลิก");
+        return;
+      }
+      const latest = state.logs[0];
+      const batchLogs = state.logs.filter(l => l.batchId === latest.batchId);
+      batchLogs.forEach(l => {
+        const stu = state.students.find(s => s.studentId === l.studentId);
+        if (stu) stu.score = Math.max(0, Math.min(200, Number(stu.score ?? 100) - Number(l.delta)));
+      });
+      state.logs = state.logs.filter(l => l.batchId !== latest.batchId);
+      saveState();
+      renderTeacherApp();
+    }
+
+    function renderStudentApp(studentId) {
+      const stu = state.students.find(s => s.studentId === studentId);
+      if (!stu) return;
+
+      let statusText = "ปกติ";
+      if (stu.score < 80) statusText = "เฝ้าระวัง (< 80 คะแนน)";
+      else if (stu.score < 85) statusText = "ตักเตือน (80 - 84 คะแนน)";
+
+      const deducted = getStudentDeductedPoints(studentId);
+      const att = getStudentAttendanceSummary(studentId);
+
+      document.getElementById("studentProfileCard").innerHTML = `
+        <div>
+          <div style="font-size:0.9rem; opacity:0.9;">รหัสประจำตัว: ${escapeHtml(stu.studentId)} • ชั้น ${escapeHtml(stu.classroom)}</div>
+          <h2 style="margin:4px 0 0; font-size:1.4rem;">${escapeHtml(stu.name)}</h2>
+          <div style="margin-top:6px; font-size:0.9rem;">สถานะ: <strong>${escapeHtml(statusText)}</strong></div>
+        </div>
+        <div class="student-summary-group">
+          <div class="student-score-box">
+            <div style="font-size:0.82rem; opacity:0.9;">หักไปแล้ว</div>
+            <div class="student-score-big">${deducted > 0 ? `-${deducted}` : "0"}</div>
+          </div>
+          <div class="student-score-box">
+            <div style="font-size:0.82rem; opacity:0.9;">ขาด / ลา / สาย</div>
+            <div class="student-score-big" style="font-size:1.35rem; line-height:1.45;">${att.absent} / ${att.leave} / ${att.late}</div>
+          </div>
+          <div class="student-score-box">
+            <div style="font-size:0.82rem; opacity:0.9;">คะแนนคงเหลือ</div>
+            <div class="student-score-big">${stu.score}</div>
+          </div>
+        </div>
+      `;
+
+      const myLogs = state.logs.filter(l => l.studentId === studentId);
+      const listEl = document.getElementById("studentHistoryList");
+      if (!myLogs.length) {
+        listEl.innerHTML = `<div style="text-align:center; color:var(--muted); padding:24px;">ยังไม่มีประวัติการหักหรือเพิ่มคะแนน</div>`;
+        return;
+      }
+
+      listEl.innerHTML = myLogs.map(l => {
+        const ptsClass = l.delta < 0 ? "pts-minus" : "pts-plus";
+        const ptsText = l.delta < 0 ? `${l.delta} คะแนน` : `+${l.delta} คะแนน`;
+        return `
+          <div class="history-item">
+            <div class="history-top">
+              <span>${escapeHtml(l.reason)}</span>
+              <span class="${ptsClass}">${ptsText}</span>
+            </div>
+            <div class="history-meta">วันที่/เวลา: ${escapeHtml(l.timestamp)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openChangePasswordModal() {
+      document.getElementById("newTeacherPassword").value = "";
+      document.getElementById("passwordModal").classList.add("show");
+    }
+
+    function closePasswordModal() {
+      document.getElementById("passwordModal").classList.remove("show");
+    }
+
+    function submitPasswordChange(e) {
+      e.preventDefault();
+      const nextPass = document.getElementById("newTeacherPassword").value.trim();
+      if (nextPass.length < 4) return;
+      try {
+        localStorage.setItem(PASS_KEY, nextPass);
+      } catch (_) {}
+      closePasswordModal();
+      alert("เปลี่ยนรหัสผ่านครูเรียบร้อยแล้ว");
+    }
+
+    function resetAllData() {
+      if (!confirm("ต้องการรีเซ็ตคะแนนนักเรียนทุกคนกลับเป็น 100 และลบประวัติทั้งหมดใช่หรือไม่?")) {
+        return;
+      }
+      state = createDefaultState();
+      selectedIds.clear();
+      saveState();
+      populateClassFilter();
+      resetFilters();
+      renderTeacherApp();
+      alert("รีเซ็ตข้อมูลเริ่มต้นเรียบร้อยแล้ว");
+    }
+
+    function exportCSV() {
+      const headers = ["รหัสประจำตัว", "ชื่อ - นามสกุล", "ชั้นเรียน", "หมายเหตุ", "คะแนนคงเหลือ", "หักไปแล้ว", "ขาด (ครั้ง)", "ลา (ครั้ง)", "สาย (ครั้ง)"];
+      const rows = state.students.map(s => {
+        const deducted = getStudentDeductedPoints(s.studentId);
+        const att = getStudentAttendanceSummary(s.studentId);
+        return [
+          s.studentId,
+          s.name,
+          s.classroom,
+          s.note || "",
+          s.score,
+          deducted > 0 ? -deducted : 0,
+          att.absent,
+          att.leave,
+          att.late
+        ];
+      });
+      const csvContent = "\uFEFF" + [headers, ...rows]
+        .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\r\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "คะแนนพฤติกรรมนักเรียน_ชัยมงคลพิทยา_2569.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup_พฤติกรรม_ชัยมงคลพิทยา_2569.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.students) && Array.isArray(data.logs)) {
+            state = sanitizeState(data);
+            selectedIds.clear();
+            saveState();
+            populateClassFilter();
+            renderTeacherApp();
+            alert("นำเข้าข้อมูลเรียบร้อยแล้ว");
+          } else {
+            alert("รูปแบบไฟล์ JSON ไม่ถูกต้อง");
+          }
+        } catch (err) {
+          alert("ไม่สามารถอ่านไฟล์ JSON ได้");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
+    initLoginUI();
+  </script>
+</body>
+</html>
